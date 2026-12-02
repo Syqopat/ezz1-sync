@@ -22,8 +22,7 @@ $base = "https://raw.githubusercontent.com/Syqopat/ezz1-sync/main"
 Write-Host "[1/6] Modlar esitleniyor & shader FPS dusmani client partikulleri temizleniyor..." -ForegroundColor White
 $manifest = Invoke-RestMethod -Uri "$base/manifest.json" -UseBasicParsing
 $rtxSkip = @{
-    "particular-1.21.1-NeoForge-1.6.1.jar" = $true
-    "fallingleaves-1.21.1-2.6.0.jar"       = $true
+    # 100% identical 399-mod list with host!
 }
 $validNames = @{}
 foreach ($m in $manifest) {

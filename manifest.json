@@ -888,12 +888,6 @@
     "always": false
   },
   {
-    "file": "fallingleaves-1.21.1-2.6.0.jar",
-    "url": "https://cdn.modrinth.com/data/2JAUNCL4/versions/ZTfOTZtM/fallingleaves-1.21.1-2.6.0.jar",
-    "size": 153794,
-    "always": false
-  },
-  {
     "file": "FallingTree-1.21.1-1.21.1.11.jar",
     "url": "https://cdn.modrinth.com/data/Fb4jn8m6/versions/wxGXaJMA/FallingTree-1.21.1-1.21.1.11.jar",
     "size": 496356,
@@ -1659,12 +1653,6 @@
     "file": "Paraglider-neoforge-21.1.5.jar",
     "url": "https://cdn.modrinth.com/data/esqWA0aQ/versions/tkTruHIA/Paraglider-neoforge-21.1.5.jar",
     "size": 658184,
-    "always": false
-  },
-  {
-    "file": "particular-1.21.1-NeoForge-1.6.1.jar",
-    "url": "https://cdn.modrinth.com/data/pYFUU6cq/versions/me3CPlcs/particular-1.21.1-NeoForge-1.6.1.jar",
-    "size": 398461,
     "always": false
   },
   {
