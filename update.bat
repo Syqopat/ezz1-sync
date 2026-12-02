@@ -1,0 +1,106 @@
+@echo off
+chcp 65001 >nul
+echo ========================================================
+echo   EzZ1's Adventure - Tek Komut Mod Esitleyici (406 Mod)
+echo ========================================================
+echo Calisilan klasor: "%CD%"
+echo.
+echo [1/4] Eski / bozuk / cakisan 25 mod siliniyor...
+if exist "Dragon Mounts Remastered-1.21.1-1.9.2.jar" (del /f /q "Dragon Mounts Remastered-1.21.1-1.9.2.jar" && echo   - Silindi: Dragon Mounts Remastered-1.21.1-1.9.2.jar)
+if exist "Enhanced-Celestials-NeoForge-1.21.1-6.0.2.6.jar" (del /f /q "Enhanced-Celestials-NeoForge-1.21.1-6.0.2.6.jar" && echo   - Silindi: Enhanced-Celestials-NeoForge-1.21.1-6.0.2.6.jar)
+if exist "JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar" (del /f /q "JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar" && echo   - Silindi: JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar)
+if exist "ScalableLux-neoforge-0.3.0-alpha.0.8-all.jar" (del /f /q "ScalableLux-neoforge-0.3.0-alpha.0.8-all.jar" && echo   - Silindi: ScalableLux-neoforge-0.3.0-alpha.0.8-all.jar)
+if exist "Structory_Towers_26.2_v1.0.17.jar" (del /f /q "Structory_Towers_26.2_v1.0.17.jar" && echo   - Silindi: Structory_Towers_26.2_v1.0.17.jar)
+if exist "beautify-neoforge-1.21.1-2.0.2.jar" (del /f /q "beautify-neoforge-1.21.1-2.0.2.jar" && echo   - Silindi: beautify-neoforge-1.21.1-2.0.2.jar)
+if exist "controlify-3.0.1+lts+1.21.1-neoforge.jar" (del /f /q "controlify-3.0.1+lts+1.21.1-neoforge.jar" && echo   - Silindi: controlify-3.0.1+lts+1.21.1-neoforge.jar)
+if exist "cubes-without-borders-3.0.0+mc1.21.jar" (del /f /q "cubes-without-borders-3.0.0+mc1.21.jar" && echo   - Silindi: cubes-without-borders-3.0.0+mc1.21.jar)
+if exist "cwb-5.0.0+1.21.0.neoforge.jar" (del /f /q "cwb-5.0.0+1.21.0.neoforge.jar" && echo   - Silindi: cwb-5.0.0+1.21.0.neoforge.jar)
+if exist "emi-1.1.24+1.21.1+neoforge.jar" (del /f /q "emi-1.1.24+1.21.1+neoforge.jar" && echo   - Silindi: emi-1.1.24+1.21.1+neoforge.jar)
+if exist "emi_enchanting-0.1.2+1.21+neoforge.jar" (del /f /q "emi_enchanting-0.1.2+1.21+neoforge.jar" && echo   - Silindi: emi_enchanting-0.1.2+1.21+neoforge.jar)
+if exist "emi_loot-0.7.10+1.21+neoforge.jar" (del /f /q "emi_loot-0.7.10+1.21+neoforge.jar" && echo   - Silindi: emi_loot-0.7.10+1.21+neoforge.jar)
+if exist "emiffect-neoforge-2.1.6+mc1.21.1.jar" (del /f /q "emiffect-neoforge-2.1.6+mc1.21.1.jar" && echo   - Silindi: emiffect-neoforge-2.1.6+mc1.21.1.jar)
+if exist "fdm-26.9-neoforge-1.21.1.jar" (del /f /q "fdm-26.9-neoforge-1.21.1.jar" && echo   - Silindi: fdm-26.9-neoforge-1.21.1.jar)
+if exist "idas-1.14.0+1.21.1-neoforge.jar" (del /f /q "idas-1.14.0+1.21.1-neoforge.jar" && echo   - Silindi: idas-1.14.0+1.21.1-neoforge.jar)
+if exist "integrated_api-neoforge-1.21.1-1.10.0.jar" (del /f /q "integrated_api-neoforge-1.21.1-1.10.0.jar" && echo   - Silindi: integrated_api-neoforge-1.21.1-1.10.0.jar)
+if exist "kubejs-neoforge-2101.7.2-build.381.jar" (del /f /q "kubejs-neoforge-2101.7.2-build.381.jar" && echo   - Silindi: kubejs-neoforge-2101.7.2-build.381.jar)
+if exist "morerelics-1.1.1-1.21.1.jar" (del /f /q "morerelics-1.1.1-1.21.1.jar" && echo   - Silindi: morerelics-1.1.1-1.21.1.jar)
+if exist "morerelics-1.8.0-1.21.1.jar" (del /f /q "morerelics-1.8.0-1.21.1.jar" && echo   - Silindi: morerelics-1.8.0-1.21.1.jar)
+if exist "rhino-2101.2.7-build.85.jar" (del /f /q "rhino-2101.2.7-build.85.jar" && echo   - Silindi: rhino-2101.2.7-build.85.jar)
+if exist "rrls-5.0.11+mc1.21.1-forge.jar" (del /f /q "rrls-5.0.11+mc1.21.1-forge.jar" && echo   - Silindi: rrls-5.0.11+mc1.21.1-forge.jar)
+if exist "rrls-5.1.1+mc1.21.1-forge.jar" (del /f /q "rrls-5.1.1+mc1.21.1-forge.jar" && echo   - Silindi: rrls-5.1.1+mc1.21.1-forge.jar)
+if exist "smallships-neoforge-1.21.1-2.0.2.jar" (del /f /q "smallships-neoforge-1.21.1-2.0.2.jar" && echo   - Silindi: smallships-neoforge-1.21.1-2.0.2.jar)
+if exist "sodiumdynamiclights-neoforge-1.0.10-1.21.1.jar" (del /f /q "sodiumdynamiclights-neoforge-1.0.10-1.21.1.jar" && echo   - Silindi: sodiumdynamiclights-neoforge-1.0.10-1.21.1.jar)
+if exist "sodiumoptionsapi-neoforge-1.0.10-1.21.1.jar" (del /f /q "sodiumoptionsapi-neoforge-1.0.10-1.21.1.jar" && echo   - Silindi: sodiumoptionsapi-neoforge-1.0.10-1.21.1.jar)
+if exist "..\kubejs" rmdir /s /q "..\kubejs" 2>nul
+powershell -NoProfile -Command "if(Test-Path '..\config\fallingtree.json'){(Get-Content '..\config\fallingtree.json') -replace 'SHIFT_DOWN','SNEAK_DISABLE' | Set-Content '..\config\fallingtree.json'}"
+echo.
+echo [2/4] Yeni ezz1core-1.0.0.jar guncelleniyor...
+curl -fSL -o "ezz1core-1.0.0.jar" "https://raw.githubusercontent.com/Syqopat/ezz1-sync/main/ezz1core-1.0.0.jar"
+echo.
+echo [3/4] Eksik 59 yeni mod indiriliyor (inmis olanlar atlanir)...
+if not exist "ChanceCubes-1.21.1-5.0.2.517.jar" (echo   [1/59] ChanceCubes-1.21.1-5.0.2.517.jar & curl -fSL -o "ChanceCubes-1.21.1-5.0.2.517.jar" "https://cdn.modrinth.com/data/ur82ldLX/versions/1KizaIYB/ChanceCubes-1.21.1-5.0.2.517.jar")
+if not exist "Chimes-v2.1.1-1.21.1-NeoForge.jar" (echo   [2/59] Chimes-v2.1.1-1.21.1-NeoForge.jar & curl -fSL -o "Chimes-v2.1.1-1.21.1-NeoForge.jar" "https://cdn.modrinth.com/data/mjGOuygR/versions/KIYfGvje/Chimes-v2.1.1-1.21.1-NeoForge.jar")
+if not exist "Enhanced-Celestials-2-Core-NeoForge-1.21.1-2.0.3.4.jar" (echo   [3/59] Enhanced-Celestials-2-Core-NeoForge-1.21.1-2.0.3.4.jar & curl -fSL -o "Enhanced-Celestials-2-Core-NeoForge-1.21.1-2.0.3.4.jar" "https://cdn.modrinth.com/data/ugCWUHV9/versions/b5tyRnjL/Enhanced-Celestials-2-Core-NeoForge-1.21.1-2.0.3.4.jar")
+if not exist "Enhanced-Celestials-2-Default-Lunar-Events-NeoForge-1.21.1-2.0.1.4.jar" (echo   [4/59] Enhanced-Celestials-2-Default-Lunar-Events-NeoForge-1.21.1-2.0.1.4.jar & curl -fSL -o "Enhanced-Celestials-2-Default-Lunar-Events-NeoForge-1.21.1-2.0.1.4.jar" "https://cdn.modrinth.com/data/19P0GlZk/versions/oqNjcnKK/Enhanced-Celestials-2-Default-Lunar-Events-NeoForge-1.21.1-2.0.1.4.jar")
+if not exist "Enhanced-Celestials-2-Shaders-NeoForge-1.21.1-2.0.0.4.jar" (echo   [5/59] Enhanced-Celestials-2-Shaders-NeoForge-1.21.1-2.0.0.4.jar & curl -fSL -o "Enhanced-Celestials-2-Shaders-NeoForge-1.21.1-2.0.0.4.jar" "https://cdn.modrinth.com/data/6cEnKtmZ/versions/YySsQkKF/Enhanced-Celestials-2-Shaders-NeoForge-1.21.1-2.0.0.4.jar")
+if not exist "Icarus-NeoForge-4.8.1.jar" (echo   [6/59] Icarus-NeoForge-4.8.1.jar & curl -fSL -o "Icarus-NeoForge-4.8.1.jar" "https://cdn.modrinth.com/data/Dw7M6XKW/versions/WYDi2tl4/Icarus-NeoForge-4.8.1.jar")
+if not exist "ModernNetworking-neoforge-2.0.1+1.21.1.jar" (echo   [7/59] ModernNetworking-neoforge-2.0.1+1.21.1.jar & curl -fSL -o "ModernNetworking-neoforge-2.0.1+1.21.1.jar" "https://cdn.modrinth.com/data/yMou0v20/versions/OpsR4tnJ/ModernNetworking-neoforge-2.0.1%%2B1.21.1.jar")
+if not exist "ObsidianUI-neoforge-0.2.9+mc1.21.1.jar" (echo   [8/59] ObsidianUI-neoforge-0.2.9+mc1.21.1.jar & curl -fSL -o "ObsidianUI-neoforge-0.2.9+mc1.21.1.jar" "https://cdn.modrinth.com/data/E0L8mfJZ/versions/UzYZy4w6/ObsidianUI-neoforge-0.2.9%%2Bmc1.21.1.jar")
+if not exist "Oreganized 5.4.5+mc1.21.1.jar" (echo   [9/59] Oreganized 5.4.5+mc1.21.1.jar & curl -fSL -o "Oreganized 5.4.5+mc1.21.1.jar" "https://cdn.modrinth.com/data/2FJutzEL/versions/ZDlOH0rD/Oreganized%%205.4.5%%2Bmc1.21.1.jar")
+if not exist "PartyParrots-1.21-NeoForge-1.3.0.jar" (echo   [10/59] PartyParrots-1.21-NeoForge-1.3.0.jar & curl -fSL -o "PartyParrots-1.21-NeoForge-1.3.0.jar" "https://cdn.modrinth.com/data/xDTL1KBC/versions/JQZYymrF/PartyParrots-1.21-NeoForge-1.3.0.jar")
+if not exist "Ping-Wheel-1.12.2-neoforge-1.21.1.jar" (echo   [11/59] Ping-Wheel-1.12.2-neoforge-1.21.1.jar & curl -fSL -o "Ping-Wheel-1.12.2-neoforge-1.21.1.jar" "https://cdn.modrinth.com/data/QQXAdCzh/versions/Zrh2Fmn9/Ping-Wheel-1.12.2-neoforge-1.21.1.jar")
+if not exist "RyoamicLights-neoforge-0.2.11+mc1.21.1.jar" (echo   [12/59] RyoamicLights-neoforge-0.2.11+mc1.21.1.jar & curl -fSL -o "RyoamicLights-neoforge-0.2.11+mc1.21.1.jar" "https://cdn.modrinth.com/data/reCfnRvJ/versions/tApwsw9C/RyoamicLights-neoforge-0.2.11%%2Bmc1.21.1.jar")
+if not exist "Sparkweave-NeoForge-0.510.0.jar" (echo   [13/59] Sparkweave-NeoForge-0.510.0.jar & curl -fSL -o "Sparkweave-NeoForge-0.510.0.jar" "https://cdn.modrinth.com/data/nf68xfAw/versions/j8reYKe3/Sparkweave-NeoForge-0.510.0.jar")
+if not exist "Structory_Towers_1.21.x_v1.0.15.jar" (echo   [14/59] Structory_Towers_1.21.x_v1.0.15.jar & curl -fSL -o "Structory_Towers_1.21.x_v1.0.15.jar" "https://cdn.modrinth.com/data/j3FONRYr/versions/lefqbuOP/Structory_Towers_1.21.x_v1.0.15.jar")
+if not exist "TalkBalloons-neoforge-1.6.6+1.21.1.jar" (echo   [15/59] TalkBalloons-neoforge-1.6.6+1.21.1.jar & curl -fSL -o "TalkBalloons-neoforge-1.6.6+1.21.1.jar" "https://cdn.modrinth.com/data/l3tS9WUS/versions/ZxPHAAla/TalkBalloons-neoforge-1.6.6%%2B1.21.1.jar")
+if not exist "[1.21.1] SecurityCraft v1.10.2.1.jar" (echo   [16/59] [1.21.1] SecurityCraft v1.10.2.1.jar & curl -fSL -o "[1.21.1] SecurityCraft v1.10.2.1.jar" "https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%%5B1.21.1%%5D%%20SecurityCraft%%20v1.10.2.1.jar")
+if not exist "advancednetherite-neoforge-2.3.1-1.21.1.jar" (echo   [17/59] advancednetherite-neoforge-2.3.1-1.21.1.jar & curl -fSL -o "advancednetherite-neoforge-2.3.1-1.21.1.jar" "https://cdn.modrinth.com/data/CFX9ftUJ/versions/tsu9b2K9/advancednetherite-neoforge-2.3.1-1.21.1.jar")
+if not exist "allthemodium-3.0.1_mc_1.21.1.jar" (echo   [18/59] allthemodium-3.0.1_mc_1.21.1.jar & curl -fSL -o "allthemodium-3.0.1_mc_1.21.1.jar" "https://cdn.modrinth.com/data/YDA6eZ1t/versions/YHejKr3B/allthemodium-3.0.1_mc_1.21.1.jar")
+if not exist "automobility-0.5.0.h+1.21.1-neoforge.jar" (echo   [19/59] automobility-0.5.0.h+1.21.1-neoforge.jar & curl -fSL -o "automobility-0.5.0.h+1.21.1-neoforge.jar" "https://cdn.modrinth.com/data/rqIsPf9F/versions/PHugwn1A/automobility-0.5.0.h%%2B1.21.1-neoforge.jar")
+if not exist "botanypots-neoforge-1.21.1-21.1.44.jar" (echo   [20/59] botanypots-neoforge-1.21.1-21.1.44.jar & curl -fSL -o "botanypots-neoforge-1.21.1-21.1.44.jar" "https://cdn.modrinth.com/data/U6BUTZ7K/versions/RjHfHgSn/botanypots-neoforge-1.21.1-21.1.44.jar")
+if not exist "caelus-neoforge-7.0.1+1.21.1.jar" (echo   [21/59] caelus-neoforge-7.0.1+1.21.1.jar & curl -fSL -o "caelus-neoforge-7.0.1+1.21.1.jar" "https://cdn.modrinth.com/data/40FYwb4z/versions/KsfI4QsR/caelus-neoforge-7.0.1%%2B1.21.1.jar")
+if not exist "caverns_and_chasms-1.21.1-3.0.1.jar" (echo   [22/59] caverns_and_chasms-1.21.1-3.0.1.jar & curl -fSL -o "caverns_and_chasms-1.21.1-3.0.1.jar" "https://cdn.modrinth.com/data/tfjmPSbI/versions/bVK4SxKp/caverns_and_chasms-1.21.1-3.0.1.jar")
+if not exist "coroutil-neoforge-1.21.0-1.3.8.jar" (echo   [23/59] coroutil-neoforge-1.21.0-1.3.8.jar & curl -fSL -o "coroutil-neoforge-1.21.0-1.3.8.jar" "https://cdn.modrinth.com/data/rLLJ1OZM/versions/H2YXCYUY/coroutil-neoforge-1.21.0-1.3.8.jar")
+if not exist "create-confectionery1.21.1_v1.1.3b.jar" (echo   [24/59] create-confectionery1.21.1_v1.1.3b.jar & curl -fSL -o "create-confectionery1.21.1_v1.1.3b.jar" "https://cdn.modrinth.com/data/WPE5gRs9/versions/ndnETBEN/create-confectionery1.21.1_v1.1.3b.jar")
+if not exist "create-stuff-additions1.21.1_v2.1.4b.jar" (echo   [25/59] create-stuff-additions1.21.1_v2.1.4b.jar & curl -fSL -o "create-stuff-additions1.21.1_v2.1.4b.jar" "https://cdn.modrinth.com/data/aq9qUUQG/versions/gMWQ1LX9/create-stuff-additions1.21.1_v2.1.4b.jar")
+if not exist "displaydelight-1.7.0.jar" (echo   [26/59] displaydelight-1.7.0.jar & curl -fSL -o "displaydelight-1.7.0.jar" "https://cdn.modrinth.com/data/yXepZhp8/versions/xiS3GrrW/displaydelight-1.7.0.jar")
+if not exist "do_a_barrel_roll-neoforge-3.7.3+1.21.jar" (echo   [27/59] do_a_barrel_roll-neoforge-3.7.3+1.21.jar & curl -fSL -o "do_a_barrel_roll-neoforge-3.7.3+1.21.jar" "https://cdn.modrinth.com/data/6FtRfnLg/versions/Zj604q5O/do_a_barrel_roll-neoforge-3.7.3%%2B1.21.jar")
+if not exist "enderitemod-neoforge-1.6.3.jar" (echo   [28/59] enderitemod-neoforge-1.6.3.jar & curl -fSL -o "enderitemod-neoforge-1.6.3.jar" "https://cdn.modrinth.com/data/6lvRWqbA/versions/u97vFgX6/enderitemod-neoforge-1.6.3.jar")
+if not exist "etched-5.1.0.jar" (echo   [29/59] etched-5.1.0.jar & curl -fSL -o "etched-5.1.0.jar" "https://cdn.modrinth.com/data/zi3Fnfmc/versions/h6eJfwiW/etched-5.1.0.jar")
+if not exist "fairylights-neoforge-1.21.1-1.3.1.jar" (echo   [30/59] fairylights-neoforge-1.21.1-1.3.1.jar & curl -fSL -o "fairylights-neoforge-1.21.1-1.3.1.jar" "https://cdn.modrinth.com/data/wKhMANDF/versions/FbQyjAdN/fairylights-neoforge-1.21.1-1.3.1.jar")
+if not exist "forbidden_arcanus-2.6.1.jar" (echo   [31/59] forbidden_arcanus-2.6.1.jar & curl -fSL -o "forbidden_arcanus-2.6.1.jar" "https://cdn.modrinth.com/data/MdlnLS7Q/versions/fNjxgZPH/forbidden_arcanus-2.6.1.jar")
+if not exist "forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar" (echo   [32/59] forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar & curl -fSL -o "forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar" "https://cdn.modrinth.com/data/Aqlf1Shp/versions/C4eskNuR/forgified-fabric-api-0.116.15%%2B2.3.6%%2B1.21.1.jar")
+if not exist "grapplemod-neoforge-1.21.1-1.21.1-v13.jar" (echo   [33/59] grapplemod-neoforge-1.21.1-1.21.1-v13.jar & curl -fSL -o "grapplemod-neoforge-1.21.1-1.21.1-v13.jar" "https://cdn.modrinth.com/data/hGWjTxOA/versions/a6eWmkUI/grapplemod-neoforge-1.21.1-1.21.1-v13.jar")
+if not exist "iChunUtil-1.21-NeoForge-1.0.3.jar" (echo   [34/59] iChunUtil-1.21-NeoForge-1.0.3.jar & curl -fSL -o "iChunUtil-1.21-NeoForge-1.0.3.jar" "https://cdn.modrinth.com/data/W6ROj0Hl/versions/OvIyyNh4/iChunUtil-1.21-NeoForge-1.0.3.jar")
+if not exist "immersive_paintings-neoforge-1.21.1-0.8.1.jar" (echo   [35/59] immersive_paintings-neoforge-1.21.1-0.8.1.jar & curl -fSL -o "immersive_paintings-neoforge-1.21.1-0.8.1.jar" "https://cdn.modrinth.com/data/6txNkua3/versions/N6FSewpt/immersive_paintings-neoforge-1.21.1-0.8.1.jar")
+if not exist "immersiveores-1.21.1-1.2.1.jar" (echo   [36/59] immersiveores-1.21.1-1.2.1.jar & curl -fSL -o "immersiveores-1.21.1-1.2.1.jar" "https://cdn.modrinth.com/data/F9Vuwq3S/versions/X874W32C/immersiveores-1.21.1-1.2.1.jar")
+if not exist "ingeniumapi-1.0.2-NEOFORGE-MC-1.21.1.jar" (echo   [37/59] ingeniumapi-1.0.2-NEOFORGE-MC-1.21.1.jar & curl -fSL -o "ingeniumapi-1.0.2-NEOFORGE-MC-1.21.1.jar" "https://cdn.modrinth.com/data/bhnA6sV8/versions/gMKN8rgX/ingeniumapi-1.0.2-NEOFORGE-MC-1.21.1.jar")
+if not exist "irons_lib-1.21.1-2.4.0.jar" (echo   [38/59] irons_lib-1.21.1-2.4.0.jar & curl -fSL -o "irons_lib-1.21.1-2.4.0.jar" "https://cdn.modrinth.com/data/9nfaJPtX/versions/26w23ufT/irons_lib-1.21.1-2.4.0.jar")
+if not exist "just-hammers-neoforge-21.1.4.jar" (echo   [39/59] just-hammers-neoforge-21.1.4.jar & curl -fSL -o "just-hammers-neoforge-21.1.4.jar" "https://cdn.modrinth.com/data/edU0NbZZ/versions/SobtrAG5/just-hammers-neoforge-21.1.4.jar")
+if not exist "kambrik-neoforge-8.0.0-beta.2.jar" (echo   [40/59] kambrik-neoforge-8.0.0-beta.2.jar & curl -fSL -o "kambrik-neoforge-8.0.0-beta.2.jar" "https://cdn.modrinth.com/data/zfbCkvdZ/versions/rCSmCZpX/kambrik-neoforge-8.0.0-beta.2.jar")
+if not exist "knightlib-neoforge-1.21.1-2.1.0.jar" (echo   [41/59] knightlib-neoforge-1.21.1-2.1.0.jar & curl -fSL -o "knightlib-neoforge-1.21.1-2.1.0.jar" "https://cdn.modrinth.com/data/hAnl9nbm/versions/LAKm6ouZ/knightlib-neoforge-1.21.1-2.1.0.jar")
+if not exist "man_of_many_planes-0.2.3+1.21.1-neoforge.jar" (echo   [42/59] man_of_many_planes-0.2.3+1.21.1-neoforge.jar & curl -fSL -o "man_of_many_planes-0.2.3+1.21.1-neoforge.jar" "https://cdn.modrinth.com/data/9qdTHi0q/versions/cQxBmeEC/man_of_many_planes-0.2.3%%2B1.21.1-neoforge.jar")
+if not exist "mythicupgrades-neoforge-1.21.1-5.1.1.jar" (echo   [43/59] mythicupgrades-neoforge-1.21.1-5.1.1.jar & curl -fSL -o "mythicupgrades-neoforge-1.21.1-5.1.1.jar" "https://cdn.modrinth.com/data/ERH7cFoy/versions/VBEYC2jr/mythicupgrades-neoforge-1.21.1-5.1.1.jar")
+if not exist "neoforge-runiclib-1.21.1-5.0.7.jar" (echo   [44/59] neoforge-runiclib-1.21.1-5.0.7.jar & curl -fSL -o "neoforge-runiclib-1.21.1-5.0.7.jar" "https://cdn.modrinth.com/data/mk0Htq87/versions/tk5EQpUG/neoforge-runiclib-1.21.1-5.0.7.jar")
+if not exist "onlypaxel-1.21.1-0.4.jar" (echo   [45/59] onlypaxel-1.21.1-0.4.jar & curl -fSL -o "onlypaxel-1.21.1-0.4.jar" "https://cdn.modrinth.com/data/MzCqE56H/versions/aqAKNZcm/onlypaxel-1.21.1-0.4.jar")
+if not exist "perfectplushies-neoforge-1.21.1-1.13.3.jar" (echo   [46/59] perfectplushies-neoforge-1.21.1-1.13.3.jar & curl -fSL -o "perfectplushies-neoforge-1.21.1-1.13.3.jar" "https://cdn.modrinth.com/data/L5MLckDN/versions/945EmhYc/perfectplushies-neoforge-1.21.1-1.13.3.jar")
+if not exist "petting-5.0.2-neoforge-1.21.1.jar" (echo   [47/59] petting-5.0.2-neoforge-1.21.1.jar & curl -fSL -o "petting-5.0.2-neoforge-1.21.1.jar" "https://cdn.modrinth.com/data/vf91JXwf/versions/kz9S0Eus/petting-5.0.2-neoforge-1.21.1.jar")
+if not exist "polylib-2100.0.3-build.160-neoforge.jar" (echo   [48/59] polylib-2100.0.3-build.160-neoforge.jar & curl -fSL -o "polylib-2100.0.3-build.160-neoforge.jar" "https://cdn.modrinth.com/data/6lvkzFFj/versions/LIHrMxOh/polylib-2100.0.3-build.160-neoforge.jar")
+if not exist "sable-neoforge-1.21.1-2.0.6.jar" (echo   [49/59] sable-neoforge-1.21.1-2.0.6.jar & curl -fSL -o "sable-neoforge-1.21.1-2.0.6.jar" "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar")
+if not exist "sable_ships-1.0.0-release.jar" (echo   [50/59] sable_ships-1.0.0-release.jar & curl -fSL -o "sable_ships-1.0.0-release.jar" "https://cdn.modrinth.com/data/shoQ6mQk/versions/npOQqZVu/sable_ships-1.0.0-release.jar")
+if not exist "shippy_ships-211.25.1-NEOFORGE.jar" (echo   [51/59] shippy_ships-211.25.1-NEOFORGE.jar & curl -fSL -o "shippy_ships-211.25.1-NEOFORGE.jar" "https://cdn.modrinth.com/data/oxBNHOmi/versions/BD6nH3bv/shippy_ships-211.25.1-NEOFORGE.jar")
+if not exist "shrink-2.0.2.53-neoforge.jar" (echo   [52/59] shrink-2.0.2.53-neoforge.jar & curl -fSL -o "shrink-2.0.2.53-neoforge.jar" "https://cdn.modrinth.com/data/jzaTHh0C/versions/RJlQkOpr/shrink-2.0.2.53-neoforge.jar")
+if not exist "silent-gear-1.21.1-neoforge-4.2.1.1.jar" (echo   [53/59] silent-gear-1.21.1-neoforge-4.2.1.1.jar & curl -fSL -o "silent-gear-1.21.1-neoforge-4.2.1.1.jar" "https://cdn.modrinth.com/data/73mSSnCf/versions/VRVOMdub/silent-gear-1.21.1-neoforge-4.2.1.1.jar")
+if not exist "silent-lib-1.21.1-neoforge-10.6.0.jar" (echo   [54/59] silent-lib-1.21.1-neoforge-10.6.0.jar & curl -fSL -o "silent-lib-1.21.1-neoforge-10.6.0.jar" "https://cdn.modrinth.com/data/BQhuHQo4/versions/xavD8Lt3/silent-lib-1.21.1-neoforge-10.6.0.jar")
+if not exist "silentgems-1.21.1-neoforge-5.1.3.jar" (echo   [55/59] silentgems-1.21.1-neoforge-5.1.3.jar & curl -fSL -o "silentgems-1.21.1-neoforge-5.1.3.jar" "https://cdn.modrinth.com/data/Y036wakZ/versions/79WB2Hk2/silentgems-1.21.1-neoforge-5.1.3.jar")
+if not exist "usefulhats-neoforge-1.21.1-6.5.3.0.jar" (echo   [56/59] usefulhats-neoforge-1.21.1-6.5.3.0.jar & curl -fSL -o "usefulhats-neoforge-1.21.1-6.5.3.0.jar" "https://cdn.modrinth.com/data/OzlEq4Ya/versions/UEmFXGVQ/usefulhats-neoforge-1.21.1-6.5.3.0.jar")
+if not exist "watut-neoforge-1.21.0-1.2.7.jar" (echo   [57/59] watut-neoforge-1.21.0-1.2.7.jar & curl -fSL -o "watut-neoforge-1.21.0-1.2.7.jar" "https://cdn.modrinth.com/data/AtB5mHky/versions/uWr2aTW9/watut-neoforge-1.21.0-1.2.7.jar")
+if not exist "xercamusic-neoforge-1.21.1-1.2.1.jar" (echo   [58/59] xercamusic-neoforge-1.21.1-1.2.1.jar & curl -fSL -o "xercamusic-neoforge-1.21.1-1.2.1.jar" "https://cdn.modrinth.com/data/qQpWCN75/versions/SuWiRk2o/xercamusic-neoforge-1.21.1-1.2.1.jar")
+if not exist "xercapaint-neoforge-1.21.1-2.0.1.jar" (echo   [59/59] xercapaint-neoforge-1.21.1-2.0.1.jar & curl -fSL -o "xercapaint-neoforge-1.21.1-2.0.1.jar" "https://cdn.modrinth.com/data/YOs4tZea/versions/73U02HbA/xercapaint-neoforge-1.21.1-2.0.1.jar")
+echo.
+echo [4/4] Dogrulaniyor...
+for /f %%A in ('dir /b /a-d *.jar ^| find /c /v ""') do set COUNT=%%A
+echo ========================================================
+echo   TAMAMLANDI! Klasordeki toplam .jar sayisi: %COUNT%
+echo   (Hedef: 406 mod - ezz1core guncellendi!)
+echo ========================================================
