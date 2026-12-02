@@ -1,148 +1,132 @@
 $ErrorActionPreference = "Continue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
+$dir = $PWD.Path
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  EzZ1's Adventure - TAM OTOMATIK 406 MOD ESITLEYICI" -ForegroundColor Yellow
+Write-Host "  EzZ1's Adventure - 402 MOD + RTX 3050 FPS TURBO AYARI" -ForegroundColor Yellow
+Write-Host "  Hedef klasor: $dir" -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Cyan
 
-# 1. Manifesti cek (406 modun tam listesi)
-Write-Host "[1/4] 406 modluk kesin liste GitHub'dan indiriliyor..." -ForegroundColor White
-$manifestUrl = "https://raw.githubusercontent.com/Syqopat/ezz1-sync/main/manifest.json"
-$manifest = Invoke-RestMethod -Uri $manifestUrl -UseBasicParsing
+if ((Split-Path $dir -Leaf) -ine "mods" -and (Test-Path (Join-Path $dir "mods"))) {
+    $dir = (Join-Path $dir "mods")
+    Write-Host "  [BILGI] 'mods' alt klasorune gecildi: $dir" -ForegroundColor Yellow
+}
+$profDir = Split-Path $dir -Parent
+
+Write-Host "[1/5] 402 modluk kesin liste GitHub'dan indiriliyor..." -ForegroundColor White
+$base = "https://raw.githubusercontent.com/Syqopat/ezz1-sync/main"
+$manifest = Invoke-RestMethod -Uri "$base/manifest.json" -UseBasicParsing
 $validNames = @{}
 foreach ($m in $manifest) { $validNames[$m.file] = $true }
 Write-Host "      Liste hazir: $($manifest.Count) mod." -ForegroundColor Green
 
-# 2. Bilgisayardaki TUM EzZ1 mods klasorlerini otomatik bul!
-Write-Host "[2/4] Oyun mods klasorleri otomatik araniyor..." -ForegroundColor White
-$foundDirs = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
+Write-Host "[2/5] Ayar cokerten / FPS yiyen / eski modlar siliniyor..." -ForegroundColor White
+$delCount = 0
+foreach ($f in (Get-ChildItem -Path $dir -Filter "*.jar" -File -ErrorAction SilentlyContinue)) {
+    if (-not $validNames.ContainsKey($f.Name)) {
+        Remove-Item -LiteralPath $f.FullName -Force -ErrorAction SilentlyContinue
+        Write-Host "  [-] Silindi: $($f.Name)" -ForegroundColor Red
+        $delCount++
+    }
+}
+Write-Host "      Silinen eski/cakisan mod: $delCount" -ForegroundColor Gray
 
-# Once mevcut klasor ve alt klasoru kontrol et
-foreach ($cand in @($PWD.Path, (Join-Path $PWD.Path "mods"))) {
-    if (Test-Path $cand) {
-        if ((Test-Path (Join-Path $cand "ezz1core-1.0.0.jar")) -or
-            (Test-Path (Join-Path $cand "Structory_Towers_26.2_v1.0.17.jar")) -or
-            (Test-Path (Join-Path $cand "sodiumoptionsapi-neoforge-1.0.10-1.21.1.jar")) -or
-            (Test-Path (Join-Path $cand "FarmersDelight-1.21.1-1.3.4.jar"))) {
-            [void]$foundDirs.Add((Resolve-Path $cand).Path)
-        }
+Write-Host "[3/5] Eksik veya guncel modlar indiriliyor..." -ForegroundColor White
+$toDownload = @()
+foreach ($m in $manifest) {
+    $dest = Join-Path $dir $m.file
+    $need = $false
+    if ($m.always) {
+        $need = $true
+    } elseif (-not (Test-Path -LiteralPath $dest)) {
+        $need = $true
+    } elseif ($m.size -gt 0 -and (Get-Item -LiteralPath $dest).Length -ne $m.size) {
+        $need = $true
+    }
+    if ($need) { $toDownload += $m }
+}
+Write-Host "      Indirilecek mod sayisi: $($toDownload.Count)" -ForegroundColor Cyan
+$i = 0
+foreach ($m in $toDownload) {
+    $i++
+    $dest = Join-Path $dir $m.file
+    Write-Host ("  [{0}/{1}] {2}" -f $i, $toDownload.Count, $m.file)
+    & curl.exe -fSL --retry 3 --retry-delay 1 -o $dest $m.url
+    if ($LASTEXITCODE -ne 0) {
+        Invoke-WebRequest -Uri $m.url -OutFile $dest -UseBasicParsing
     }
 }
 
-# Tum populer launcher yollarini tara (Modrinth, Prism, MultiMC, CurseForge, ATLauncher, TLauncher, .minecraft, Masaustu)
-$searchRoots = @(
-    (Join-Path $env:APPDATA "ModrinthApp\profiles"),
-    (Join-Path $env:APPDATA "com.modrinth.theseus\profiles"),
-    (Join-Path $env:APPDATA "PrismLauncher\instances"),
-    (Join-Path $env:APPDATA "MultiMC\instances"),
-    (Join-Path $env:APPDATA ".minecraft"),
-    (Join-Path $env:USERPROFILE "curseforge\minecraft\Instances"),
-    (Join-Path $env:LOCALAPPDATA "ModrinthApp\profiles"),
-    (Join-Path $env:USERPROFILE "Desktop"),
-    (Join-Path $env:USERPROFILE "Downloads")
-)
+Write-Host "[4/5] RTX 3050 / 16GB RAM Yuksek FPS Configleri uygulaniyor..." -ForegroundColor White
+$cfgDir = Join-Path $profDir "config"
+$shDir  = Join-Path $profDir "shaderpacks"
+New-Item -ItemType Directory -Force -Path $cfgDir | Out-Null
+New-Item -ItemType Directory -Force -Path $shDir  | Out-Null
 
-foreach ($root in $searchRoots) {
-    if (-not (Test-Path $root)) { continue }
-    # Hizli tarama: en fazla 4 seviye derinlikte mods klasorlerini bul
-    try {
-        $hits = Get-ChildItem -Path $root -Filter "ezz1core-*.jar" -Recurse -Depth 5 -ErrorAction SilentlyContinue
-        foreach ($h in $hits) { [void]$foundDirs.Add($h.DirectoryName) }
-        $hits2 = Get-ChildItem -Path $root -Filter "Structory_Towers_26.2*.jar" -Recurse -Depth 5 -ErrorAction SilentlyContinue
-        foreach ($h in $hits2) { [void]$foundDirs.Add($h.DirectoryName) }
-        $hits3 = Get-ChildItem -Path $root -Filter "sodiumoptionsapi-*.jar" -Recurse -Depth 5 -ErrorAction SilentlyContinue
-        foreach ($h in $hits3) { [void]$foundDirs.Add($h.DirectoryName) }
-    } catch {}
+# Eski bozuk/kalinti configleri temizle
+foreach ($stale in @("reeses-sodium-options.json", "ryoamiclights.toml", "obsidianui.json")) {
+    $sp = Join-Path $cfgDir $stale
+    if (Test-Path $sp) { Remove-Item -LiteralPath $sp -Force -ErrorAction SilentlyContinue }
+}
+if (Test-Path (Join-Path $profDir "kubejs")) {
+    Remove-Item -LiteralPath (Join-Path $profDir "kubejs") -Recurse -Force -ErrorAction SilentlyContinue
+}
+$ftCfg = Join-Path $cfgDir "fallingtree.json"
+if (Test-Path $ftCfg) {
+    (Get-Content -LiteralPath $ftCfg -Raw) -replace "SHIFT_DOWN","SNEAK_DISABLE" | Set-Content -LiteralPath $ftCfg -Encoding UTF8
 }
 
-# Sadece .jar iceren gercek mods klasorlerini tut (ornek: Desktop'a tek basina atilmis ezz1core'u degil!)
-$targetDirs = @()
-foreach ($d in $foundDirs) {
-    $jarCount = (Get-ChildItem -Path $d -Filter "*.jar" -File -ErrorAction SilentlyContinue).Count
-    if ($jarCount -ge 20 -or (Split-Path $d -Leaf) -ieq "mods") {
-        $targetDirs += $d
+# Turbo FPS configlerini indir
+& curl.exe -fSL -o (Join-Path $cfgDir "modernfix-mixins.properties") "$base/configs/modernfix-mixins.properties"
+& curl.exe -fSL -o (Join-Path $cfgDir "sodium-options.json")         "$base/configs/sodium-options.json"
+& curl.exe -fSL -o (Join-Path $cfgDir "iris.properties")             "$base/configs/iris.properties"
+& curl.exe -fSL -o (Join-Path $cfgDir "ezz1core-client.toml")        "$base/configs/ezz1core-client.toml"
+& curl.exe -fSL -o (Join-Path $shDir  "ComplementaryReimagined_r5.10.zip.txt") "$base/configs/ComplementaryReimagined_r5.10.zip.txt"
+
+# options.txt FPS ayarlari (VSync kapat, 60 FPS kilidini kaldir, render/sim/particle optimize et!)
+$optFile = Join-Path $profDir "options.txt"
+$overrides = [ordered]@{
+    "enableVsync"           = "false"
+    "maxFps"                = "260"
+    "renderDistance"        = "10"
+    "simulationDistance"    = "6"
+    "entityDistanceScaling" = "0.75"
+    "particles"             = "1"
+    "mipmapLevels"          = "2"
+    "biomeBlendRadius"      = "2"
+}
+if (Test-Path $optFile) {
+    $lines = Get-Content -LiteralPath $optFile
+    $out = New-Object System.Collections.Generic.List[string]
+    $seen = @{}
+    foreach ($ln in $lines) {
+        $matched = $false
+        foreach ($k in $overrides.Keys) {
+            if ($ln -like "${k}:*") {
+                $out.Add("${k}:$($overrides[$k])")
+                $seen[$k] = $true
+                $matched = $true
+                break
+            }
+        }
+        if (-not $matched) { $out.Add($ln) }
     }
+    foreach ($k in $overrides.Keys) {
+        if (-not $seen.ContainsKey($k)) { $out.Add("${k}:$($overrides[$k])") }
+    }
+    $out | Set-Content -LiteralPath $optFile -Encoding UTF8
+    Write-Host "      [*] options.txt FPS ayarlari guncellendi (VSync=OFF, RD=10, Sim=6)!" -ForegroundColor Green
+} else {
+    $out = foreach ($k in $overrides.Keys) { "${k}:$($overrides[$k])" }
+    $out | Set-Content -LiteralPath $optFile -Encoding UTF8
+    Write-Host "      [*] Yeni yuksek-FPS options.txt olusturuldu!" -ForegroundColor Green
 }
 
-if ($targetDirs.Count -eq 0) {
-    Write-Host "[HATA] Hicbir EzZ1 mods klasoru bulunamadi!" -ForegroundColor Red
-    $manual = Read-Host "Lutfen oyunun 'mods' klasorunun tam yolunu yapistirip Enter'a bas"
-    $manual = $manual.Trim('"').Trim()
-    if (Test-Path $manual) { $targetDirs += $manual } else { exit 1 }
-}
-
-Write-Host "      Bulunan mods klasorleri ($($targetDirs.Count) adet):" -ForegroundColor Green
-foreach ($td in $targetDirs) { Write-Host "        -> $td" -ForegroundColor Cyan }
-
-# 3. Her bulunan mods klasorunu 406 modluk kesin listeye birebir esitle!
-foreach ($dir in $targetDirs) {
-    Write-Host ""
-    Write-Host "==========================================================" -ForegroundColor DarkCyan
-    Write-Host "[3/4] Isleniyor: $dir" -ForegroundColor Yellow
-
-    # 3a) Whitelist'te OLMAYAN tum eski/bozuk/fazla .jar dosyalarini sil!
-    $delCount = 0
-    foreach ($f in (Get-ChildItem -Path $dir -Filter "*.jar" -File)) {
-        if (-not $validNames.ContainsKey($f.Name)) {
-            Remove-Item -LiteralPath $f.FullName -Force -ErrorAction SilentlyContinue
-            Write-Host "  [-] Silindi: $($f.Name)" -ForegroundColor Red
-            $delCount++
-        }
-    }
-    Write-Host "  Toplam silinen eski/uyumsuz mod: $delCount" -ForegroundColor Gray
-
-    # 3b) Eski kubejs klasorunu temizle ve fallingtree.json duzelt
-    $profDir = Split-Path $dir -Parent
-    $kubeDir = Join-Path $profDir "kubejs"
-    if (Test-Path $kubeDir) {
-        Remove-Item -LiteralPath $kubeDir -Recurse -Force -ErrorAction SilentlyContinue
-        Write-Host "  [-] Eski kubejs klasoru temizlendi." -ForegroundColor Gray
-    }
-    $ftCfg = Join-Path $profDir "config\fallingtree.json"
-    if (Test-Path $ftCfg) {
-        $txt = Get-Content -LiteralPath $ftCfg -Raw
-        if ($txt -match "SHIFT_DOWN") {
-            $txt -replace "SHIFT_DOWN","SNEAK_DISABLE" | Set-Content -LiteralPath $ftCfg -Encoding UTF8
-            Write-Host "  [*] fallingtree.json duzeltildi!" -ForegroundColor Green
-        }
-    }
-
-    # 3c) Eksik veya boyutu uyusmayan tum modlari indir (ezz1core dahil!)
-    $toDownload = @()
-    foreach ($m in $manifest) {
-        $dest = Join-Path $dir $m.file
-        $need = $false
-        if ($m.always) {
-            $need = $true
-        } elseif (-not (Test-Path -LiteralPath $dest)) {
-            $need = $true
-        } elseif ($m.size -gt 0 -and (Get-Item -LiteralPath $dest).Length -ne $m.size) {
-            $need = $true
-        }
-        if ($need) { $toDownload += $m }
-    }
-
-    Write-Host "  Indirilecek eksik/guncel mod sayisi: $($toDownload.Count)" -ForegroundColor Cyan
-    $i = 0
-    foreach ($m in $toDownload) {
-        $i++
-        $dest = Join-Path $dir $m.file
-        Write-Host ("  [{0}/{1}] {2}" -f $i, $toDownload.Count, $m.file)
-        & curl.exe -fSL --retry 3 --retry-delay 1 -o $dest $m.url
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "    [UYARI] curl basarisiz, PowerShell ile tekrar deneniyor..." -ForegroundColor Yellow
-            Invoke-WebRequest -Uri $m.url -OutFile $dest -UseBasicParsing
-        }
-    }
-
-    # 4. Son dogrulama
-    $finalCount = (Get-ChildItem -Path $dir -Filter "*.jar" -File).Count
-    Write-Host ""
-    Write-Host "[4/4] BITTI -> $dir" -ForegroundColor Green
-    Write-Host "      Toplam .jar sayisi: $finalCount / $($manifest.Count)" -ForegroundColor Green
-}
-
+$finalCount = (Get-ChildItem -Path $dir -Filter "*.jar" -File).Count
 Write-Host ""
 Write-Host "==========================================================" -ForegroundColor Green
-Write-Host "  HER SEY %100 ESITLENDI! ARTIK OYUNA GIREBILIRSIN!" -ForegroundColor Yellow
+Write-Host "  [5/5] TAMAMLANDI! Toplam mod: $finalCount / $($manifest.Count)" -ForegroundColor Yellow
+Write-Host "  * Ayarlar cokme riski giderildi (RSO/RyoamicLights/NoTelemetry silindi)" -ForegroundColor Cyan
+Write-Host "  * VSync KAPATILDI + ModernFix/Sodium/Particle RTX 3050 FPS ayari yapildi!" -ForegroundColor Cyan
+Write-Host "  * Shader varsayilan KAPALI (130+ FPS) — Istersen oyunda [K] tusuyla ac!" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Green

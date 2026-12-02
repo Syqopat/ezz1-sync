@@ -1578,12 +1578,6 @@
     "always": false
   },
   {
-    "file": "no-telemetry-1.10.0.jar",
-    "url": "https://cdn.modrinth.com/data/hg77g4Pw/versions/cBEkQM9c/no-telemetry-1.10.0.jar",
-    "size": 96316,
-    "always": false
-  },
-  {
     "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
     "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/nJBE6tif/noisium-neoforge-2.3.0%2Bmc1.21-1.21.1.jar",
     "size": 60296,
@@ -1605,12 +1599,6 @@
     "file": "observable-5.4.4.jar",
     "url": "https://cdn.modrinth.com/data/VYRu7qmG/versions/f8lSH3bs/observable-5.4.4.jar",
     "size": 388133,
-    "always": false
-  },
-  {
-    "file": "ObsidianUI-neoforge-0.2.9+mc1.21.1.jar",
-    "url": "https://cdn.modrinth.com/data/E0L8mfJZ/versions/UzYZy4w6/ObsidianUI-neoforge-0.2.9%2Bmc1.21.1.jar",
-    "size": 211727,
     "always": false
   },
   {
@@ -1788,12 +1776,6 @@
     "always": false
   },
   {
-    "file": "reeses-sodium-options-neoforge-2.2.6+mc1.21.1.jar",
-    "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/nRS0RBpc/reeses-sodium-options-neoforge-2.2.6%2Bmc1.21.1.jar",
-    "size": 266738,
-    "always": false
-  },
-  {
     "file": "regions-unexplored-0.6.3-neoforge-21.1.jar",
     "url": "https://cdn.modrinth.com/data/Tkikq67H/versions/M9SMxdTX/regions-unexplored-0.6.3-neoforge-21.1.jar",
     "size": 6641783,
@@ -1863,12 +1845,6 @@
     "file": "neoforge-runiclib-1.21.1-5.0.7.jar",
     "url": "https://cdn.modrinth.com/data/mk0Htq87/versions/tk5EQpUG/neoforge-runiclib-1.21.1-5.0.7.jar",
     "size": 175793,
-    "always": false
-  },
-  {
-    "file": "RyoamicLights-neoforge-0.2.11+mc1.21.1.jar",
-    "url": "https://cdn.modrinth.com/data/reCfnRvJ/versions/tApwsw9C/RyoamicLights-neoforge-0.2.11%2Bmc1.21.1.jar",
-    "size": 160739,
     "always": false
   },
   {
@@ -2432,7 +2408,7 @@
   {
     "file": "ezz1core-1.0.0.jar",
     "url": "https://raw.githubusercontent.com/Syqopat/ezz1-sync/main/ezz1core-1.0.0.jar",
-    "size": 77684,
+    "size": 77729,
     "always": true
   }
 ]

@@ -1,0 +1,5 @@
+[client]
+customWindowTitle = "EzZ1's Adventure — 1.21.1 NeoForge"
+showCoopPartyHud = true
+enableParticleBudget = true
+maxActiveParticles = 1200
