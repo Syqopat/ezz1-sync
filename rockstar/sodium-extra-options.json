@@ -1,0 +1,27 @@
+{
+  "animation_settings": {
+    "animation": true,
+    "water": true,
+    "lava": true,
+    "fire": true,
+    "portal": true,
+    "block_animations": true,
+    "sculk_sensor": false
+  },
+  "particle_settings": {
+    "particles": true,
+    "rain_splash": false,
+    "block_break": true,
+    "block_breaking": false,
+    "other": {}
+  },
+  "detail_settings": {
+    "sky": true,
+    "sun": true,
+    "moon": true,
+    "stars": true,
+    "rain_snow": true,
+    "biome_colors": true,
+    "sky_colors": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "configVersion": 9,
+  "safeMode": true,
+  "renderNametagsThroughWalls": true,
+  "blockEntityWhitelist": [
+    "create:rope_pulley",
+    "minecraft:beacon",
+    "create:hose_pulley"
+  ],
+  "entityWhitelist": [
+    "quark:soul_bead"
+  ],
+  "tracingDistance": 64,
+  "debugMode": false,
+  "sleepDelay": 10,
+  "hitboxLimit": 40,
+  "captureRate": 5,
+  "tickCulling": true,
+  "tickCullingWhitelist": [
+    "minecraft:block_display",
+    "minecraft:jungle_boat",
+    "minecraft:spruce_boat",
+    "minecraft:mangrove_boat"
+  ],
+  "disableF3": false,
+  "skipEntityCulling": false,
+  "skipBlockEntityCulling": false
+}

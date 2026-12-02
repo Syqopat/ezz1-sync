@@ -1,0 +1,5 @@
+[client]
+customWindowTitle = "EzZ1's Adventure — Rockstar Shader Edition"
+showCoopPartyHud = true
+enableParticleBudget = true
+maxActiveParticles = 900
