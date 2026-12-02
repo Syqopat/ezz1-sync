@@ -80,6 +80,10 @@ Write-Host "[4/6] 7 derin motor performans configi kuruluyor (Culling, Batching,
 & curl.exe -fSL -o (Join-Path $cfgDir "immediatelyfast.json")        "$base/rockstar/immediatelyfast.json"
 & curl.exe -fSL -o (Join-Path $cfgDir "ezz1core-client.toml")        "$base/rockstar/ezz1core-client.toml"
 & curl.exe -fSL -o (Join-Path $spDir  "soundphysics.properties")     "$base/rockstar/soundphysics.properties"
+$scDir = Join-Path $cfgDir "servercore"
+New-Item -ItemType Directory -Force -Path $scDir | Out-Null
+& curl.exe -fSL -o (Join-Path $scDir "config.yml")        "$base/rockstar/servercore_config.yml"
+& curl.exe -fSL -o (Join-Path $scDir "optimizations.yml") "$base/rockstar/servercore_optimizations.yml"
 
 foreach ($stale in @("reeses-sodium-options.json", "ryoamiclights.toml", "obsidianui.json")) {
     $sp = Join-Path $cfgDir $stale

@@ -1,0 +1,37 @@
+# EzZ1's Adventure — Tuned ServerCore Config (Anti-Lag + Balanced Co-op Mob Caps)
+features:
+  prevent-moving-into-unloaded-chunks: true
+  autosave-interval-seconds: 300
+  xp-merge-fraction: 10
+  xp-merge-radius: 1.5
+  item-merge-radius: 1.5
+  lobotomize-villagers:
+    enabled: true
+    tick-interval: 20
+
+dynamic:
+  enabled: true
+  target-mspt: 32
+  default-values:
+    MOBCAP_PERCENTAGE: 60
+    CHUNK_TICK_DISTANCE: 7
+    SIMULATION_DISTANCE: 6
+
+  dynamic-settings:
+    - setting: 'MOBCAP_PERCENTAGE'
+      max: 65
+      min: 35
+      increment: 10
+      interval: 10
+
+    - setting: 'CHUNK_TICK_DISTANCE'
+      max: 8
+      min: 4
+      increment: 1
+      interval: 12
+
+    - setting: 'SIMULATION_DISTANCE'
+      max: 7
+      min: 4
+      increment: 1
+      interval: 15
